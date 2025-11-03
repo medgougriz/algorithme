@@ -1,0 +1,32 @@
+phrase := INPUT("Entrez une phrase se terminant par un point.")
+IF phrase = null THEN RETURN
+
+phrase := TRIM(phrase)
+Nb_Mots := 0
+Nb_Voyelles := 0
+est_un_nouvel_mot := true
+voyelles := "aeiouyAEIOUY"
+
+FOR i := 0 TO LENGTH(phrase)-1 DO
+    char := phrase[i]
+    IF char = '.' THEN BREAK
+
+    IF char = ' ' THEN
+        est_un_nouvel_mot := true
+    ELSE
+        IF est_un_nouvel_mot THEN
+            Nb_Mots := Nb_Mots + 1
+            est_un_nouvel_mot := false
+        END_IF
+
+        IF char IN voyelles THEN
+            Nb_Voyelles := Nb_Voyelles + 1
+        END_IF
+    END_IF
+END_FOR
+
+Longueur := LENGTH(phrase) - 1
+
+DISPLAY("Longueur : " + Longueur)
+DISPLAY("Mots : " + Nb_Mots)
+DISPLAY("Voyelles : " + Nb_Voyelles)
